@@ -36,10 +36,7 @@ jobs:
         run: node scripts/validate-workspace.mjs
 
       - name: Assemble Pages site
-        run: |
-          mkdir dist
-          cp index.html app.js styles.css question-bank.json quiz-questions.json dist/
-          cp -R "Chem question bank for revision" dist/
+        run: node scripts/build-site.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,173 +1,22 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f8f5">
-    <meta name="description" content="A searchable HKDSE chemistry question bank with chapter questions and sample papers.">
-    <title>Chemistry question bank</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
-  </head>
-  <body>
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-        <a class="brand" href="#library" aria-label="Chemistry question bank home">
-          <span class="brand-mark" aria-hidden="true"><span>C</span><span class="brand-dot"></span></span>
-          <span class="brand-copy"><strong>chemistry</strong><small>QUESTION BANK</small></span>
-        </a>
-
-        <div class="sidebar-label">STUDY SPACE</div>
-        <nav class="primary-nav" aria-label="Study views">
-          <a class="nav-link is-active" href="#library" data-view="library">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="4" rx="1"/><rect x="14" y="11" width="6" height="9" rx="1"/><rect x="4" y="15" width="6" height="5" rx="1"/></svg>
-            <span>Question library</span><span class="nav-count" id="libraryCount">183</span>
-          </a>
-          <a class="nav-link" href="#samples" data-view="samples">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4.25 4.3v12.2H7z"/><path d="M14 4v4h4M10 13h5m-5 3.5h5"/></svg>
-            <span>Sample papers</span><span class="nav-count" id="sampleCount">14</span>
-          </a>
-          <a class="nav-link" href="#quiz" data-view="quiz">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.75A2.75 2.75 0 0 1 10.75 3h6.5A2.75 2.75 0 0 1 20 5.75v12.5A2.75 2.75 0 0 1 17.25 21h-6.5A2.75 2.75 0 0 1 8 18.25z"/><path d="M4 7v10M12 9h4m-4 3h4m-4 3h2"/></svg>
-            <span>Practice quizzes</span><span class="nav-count" id="quizCount">3,645</span>
-          </a>
-          <a class="nav-link" href="#saved" data-view="saved">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.75A1.75 1.75 0 0 1 8.75 3h6.5A1.75 1.75 0 0 1 17 4.75V21l-5-3.3L7 21z"/></svg>
-            <span>Saved questions</span><span class="nav-count" id="savedCount">0</span>
-          </a>
-        </nav>
-
-        <div class="sidebar-label chapter-label">CHAPTERS <span id="chapterCount">60</span></div>
-        <div class="chapter-list" id="chapterNav" aria-label="Filter by chapter"></div>
-
-        <div class="sidebar-footer">
-          <button class="utility-link" id="backupButton" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-            <span>Backup & settings</span>
-          </button>
-          <div class="storage-note"><span class="storage-dot"></span>Progress is stored on this device</div>
-        </div>
-      </aside>
-
-      <main class="main-area">
-        <header class="topbar">
-          <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          </button>
-          <div class="breadcrumb"><span>HKDSE Chemistry</span><span class="breadcrumb-divider">/</span><strong id="breadcrumbView">Question library</strong></div>
-          <div class="topbar-actions">
-            <span class="edition-tag"><span></span> ARISTO · HKDSE</span>
-            <button class="icon-button theme-button" id="themeButton" type="button" aria-label="Switch to dark appearance" title="Switch appearance">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.6A8 8 0 0 1 8.4 4a8 8 0 1 0 11.6 11.6Z"/></svg>
-            </button>
-          </div>
-        </header>
-
-        <div class="workspace">
-          <section class="page-heading">
-            <div>
-              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR REVISION DESK</div>
-              <h1 id="pageTitle">Chemistry, <span>in practice.</span></h1>
-              <p class="page-subtitle" id="pageSubtitle">Chapter-by-chapter questions from <em>HKDSE New Chemistry — A Modern View</em>.</p>
-            </div>
-            <div class="heading-actions">
-              <div class="edition-chip"><span class="edition-chip-dot"></span>HKDSE <span class="chip-divider">/</span> CHEMISTRY</div>
-              <button class="action-button create-quiz-button" id="createQuizButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create a quiz</button>
-              <button class="action-button secondary-action resume-quiz-button" id="resumeQuizButton" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12l10-6z"/></svg>Resume quiz</button>
-            </div>
-          </section>
-
-          <section class="stats-row" aria-label="Question bank contents">
-            <div class="stat-item"><span class="stat-number" id="questionTotal">183</span><span class="stat-label">question sets</span></div>
-            <div class="stat-separator"></div>
-            <div class="stat-item"><span class="stat-number" id="chapterTotal">60</span><span class="stat-label">chapters</span></div>
-            <div class="stat-separator"></div>
-            <div class="stat-item"><span class="stat-number" id="paperTotal">14</span><span class="stat-label">sample papers</span></div>
-            <div class="stat-flex"></div>
-            <div class="answer-key-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.3 4.3L19 7"/><circle cx="12" cy="12" r="9"/></svg>Answers included in source PDFs</div>
-          </section>
-
-          <section class="library-section" aria-label="Chemistry question documents">
-            <div class="library-toolbar">
-              <div class="section-title-wrap"><h2 id="listTitle">Question sets</h2><span class="result-count" id="resultCount">183 documents</span></div>
-              <label class="search-box" for="searchInput">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.3 4.3"/></svg>
-                <input id="searchInput" type="search" placeholder="Search a chapter or set…" autocomplete="off">
-                <kbd>/</kbd>
-              </label>
-            </div>
-
-            <div class="filter-row">
-              <div class="filter-pills" id="typeFilters" role="group" aria-label="Filter question type"></div>
-              <label class="sort-control" for="sortSelect"><span>Sort</span><select id="sortSelect"><option value="chapter">Chapter order</option><option value="name">Name A–Z</option><option value="type">Question type</option></select></label>
-            </div>
-
-            <div class="content-grid">
-              <section class="document-panel" aria-label="Question set results">
-                <div class="list-head"><span>DOCUMENT</span><span>FORMAT</span><span>OPEN</span></div>
-                <div class="document-list" id="documentList" aria-live="polite"></div>
-                <div class="empty-state" id="emptyState" hidden>
-                  <span class="empty-icon" aria-hidden="true">⌕</span>
-                  <strong>No question sets found</strong>
-                  <span>Try a different search or filter.</span>
-                  <button class="text-button" id="clearFilters" type="button">Clear filters</button>
-                </div>
-                <div class="list-footer"><span id="showingCount">Showing all 183 documents</span><a href="#library" id="clearChapter" hidden>Clear chapter filter <span aria-hidden="true">↗</span></a></div>
-              </section>
-
-              <aside class="reader-panel" id="readerPanel" aria-label="Selected source document">
-                <div class="reader-header">
-                  <div class="reader-heading"><span class="reader-file-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4.25 4.3v12.2H7z"/><path d="M14 4v4h4M10 13h5m-5 3.5h5"/></svg></span><div><span class="reader-label">SOURCE DOCUMENT</span><h2 id="readerTitle">Choose a question set</h2></div></div>
-                  <button class="icon-button save-button" id="saveButton" type="button" aria-label="Save this question set" title="Save question set" disabled>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.75A1.75 1.75 0 0 1 8.75 3h6.5A1.75 1.75 0 0 1 17 4.75V21l-5-3.3L7 21z"/></svg>
-                  </button>
-                </div>
-                <div class="reader-meta" id="readerMeta"><span>Choose a set to open its original PDF</span></div>
-                <div class="pdf-frame" id="pdfFrame"><div class="pdf-placeholder"><div class="placeholder-mark"><span>C</span></div><strong>Your source, in view.</strong><span>Select any question set to read the original PDF here.</span></div></div>
-                <div class="reader-footer"><span id="readerStatus"><span class="status-dot"></span> Original source PDF</span><a class="download-link" id="downloadLink" href="#" target="_blank" rel="noopener" aria-disabled="true">Open full PDF <span aria-hidden="true">↗</span></a></div>
-              </aside>
-            </div>
-          </section>
-
-          <section class="quiz-workspace" id="quizWorkspace" aria-live="polite" hidden></section>
-
-          <footer class="site-footer"><span>Questions & answer keys remain in the original PDFs.</span><span>STATIC SITE · YOUR PROGRESS STAYS LOCAL</span></footer>
-        </div>
-      </main>
-    </div>
-    <nav class="mobile-nav" aria-label="Study views">
-      <a href="#library" data-mobile-view="library" aria-label="Question library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="4" rx="1"/><rect x="14" y="11" width="6" height="9" rx="1"/><rect x="4" y="15" width="6" height="5" rx="1"/></svg><span>Library</span></a>
-      <a href="#quiz" data-mobile-view="quiz" aria-label="Practice quizzes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.75A2.75 2.75 0 0 1 10.75 3h6.5A2.75 2.75 0 0 1 20 5.75v12.5A2.75 2.75 0 0 1 17.25 21h-6.5A2.75 2.75 0 0 1 8 18.25zM4 7v10M12 9h4m-4 3h4m-4 3h2"/></svg><span>Quiz</span></a>
-      <a href="#samples" data-mobile-view="samples" aria-label="Sample papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4.25 4.3v12.2H7zM14 4v4h4M10 13h5m-5 3.5h5"/></svg><span>Papers</span></a>
-      <a href="#saved" data-mobile-view="saved" aria-label="Saved sets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.75A1.75 1.75 0 0 1 8.75 3h6.5A1.75 1.75 0 0 1 17 4.75V21l-5-3.3L7 21z"/></svg><span>Saved</span></a>
-      <a href="#recent" data-mobile-view="recent" aria-label="Recently opened"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Recent</span></a>
-    </nav>
-    <div class="mobile-scrim" id="mobileScrim" hidden></div>
-
-    <dialog class="quiz-setup-dialog" id="quizSetupDialog" aria-labelledby="quizSetupTitle">
-      <div class="dialog-header"><div><div class="eyebrow">PRACTICE QUIZ</div><h2 id="quizSetupTitle">Choose your topics</h2></div><button class="icon-button dialog-close" id="quizSetupClose" type="button" aria-label="Close quiz setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <div class="quiz-setup-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.3 4.3"/></svg><input id="quizTopicSearch" type="search" aria-label="Find a chapter" placeholder="Find a chapter…" autocomplete="off"></div>
-      <div class="quiz-topic-heading"><span>AVAILABLE TOPICS</span><div><button class="text-button" id="selectQuizTopics" type="button">Select all</button><button class="text-button" id="clearQuizTopics" type="button">Clear</button></div></div>
-      <div class="quiz-topic-list" id="quizTopicList" aria-label="Choose quiz topics"></div>
-      <details class="quiz-advanced"><summary>Quiz settings</summary><div class="quiz-options-grid">
-        <label class="quiz-count-field" for="quizQuestionCount"><span>Question count</span><span><input id="quizQuestionCount" type="number" min="1" step="1" inputmode="numeric" placeholder="All matching questions"><button class="text-button" id="allQuizQuestions" type="button">All</button></span></label>
-        <label class="sample-toggle"><input id="includeSampleQuestions" type="checkbox"><span>Include sample-paper questions <small id="sampleQuestionCount">48 available</small></span></label>
-        <fieldset class="quiz-mode-picker"><legend>Mode</legend><label><input type="radio" name="quizMode" value="exercise" checked><span>Exercise</span></label><label><input type="radio" name="quizMode" value="exam"><span>Exam</span></label></fieldset>
-      </div></details>
-      <div class="quiz-setup-footer"><span id="quizSetupSummary" role="status">All available questions from selected topics</span><button class="action-button" id="startQuizButton" type="button">Start quiz <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
-      <p class="quiz-setup-error" id="quizSetupError" role="status"></p>
-    </dialog>
-
-    <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
-      <div class="dialog-header"><div><div class="eyebrow">YOUR DEVICE</div><h2 id="settingsTitle">Backup & settings</h2></div><button class="icon-button dialog-close" id="dialogClose" type="button" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <p class="dialog-copy">Saved sets and preferences live in this browser. Export a backup to move them to another device.</p>
-      <div class="settings-actions"><button id="exportBackup" class="action-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Export backup</button><label class="action-button secondary-action" for="importFile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m4-4-4 4-4-4M5 14v5a2 2 0 0 0 2 2h14"/></svg>Import backup<input id="importFile" type="file" accept="application/json,.json" hidden></label></div>
-      <div class="settings-summary" id="settingsSummary">0 saved sets · Light appearance</div>
-      <p class="dialog-status" id="dialogStatus" role="status"></p>
-    </dialog>
-
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="HKDSE Chemistry questions, practice quizzes and original source documents.">
+  <title>Chemistry Bank | DSE Study Library</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/lucide.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body class="chemistry">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="app"><main class="startup"><img src="assets/favicon.svg" width="39" height="39" alt=""><h1>Chemistry</h1><p class="quiet" role="status">Loading questions…</p></main></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
 </html>
