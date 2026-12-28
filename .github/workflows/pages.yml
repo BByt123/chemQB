@@ -1,0 +1,58 @@
+name: Publish Chemistry Question Bank
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build question-bank catalogue
+        run: node scripts/build-catalog.mjs
+
+      - name: Validate quiz question data
+        run: node scripts/validate-quiz-data.mjs
+
+      - name: Validate quiz workflows
+        run: node scripts/validate-workspace.mjs
+
+      - name: Assemble Pages site
+        run: |
+          mkdir dist
+          cp index.html app.js styles.css question-bank.json quiz-questions.json dist/
+          cp -R "Chem question bank for revision" dist/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
